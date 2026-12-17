@@ -1,6 +1,10 @@
 # Entrega académica
 Basada en la revisión del enunciado UAX de cuatro páginas registrada en C18: aplicación en vivo con cinco preguntas desconocidas, repositorio con instrucciones/modelo único, documentación técnica, Excel oficial y exposición inicial de cinco minutos. La plantilla Excel original no está disponible en esta entrega; el botón de exportación genera cinco respuestas/referencias reales para trasladarlas a ella. No se inventan respuestas de defensa.
 
+## Estado C21
+
+La variante [C21](../experimental/c21/README.md) mantiene C20-UAX y añade planificación menos restrictiva, cobertura parcial explícita, síntesis comparativa y una recuperación documental reforzada. El [PDF de la arquitectura C21](EconMemory_Arquitectura.pdf) refleja estas mejoras. La matriz y las métricas históricas de C20 se mantienen como evidencia de la base congelada; no representan una calificación generativa de C21.
+
 ## Arquitectura
 ```mermaid
 flowchart TD

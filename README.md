@@ -23,9 +23,9 @@ El snapshot incluye 87 familias de indicadores y 733 identificadores geográfico
 
 ## Arquitectura
 
-[![Arquitectura de EconMemory: ingesta previa, recuperación documental BM25 y ruta cuantitativa SQLite](docs/assets/arquitectura.jpg)](docs/EconMemory_Arquitectura.pdf)
+[![Arquitectura de EconMemory C21: ingesta previa, recuperación documental BM25 y ruta cuantitativa SQLite](docs/assets/arquitectura.jpg)](docs/EconMemory_Arquitectura.pdf)
 
-**[PDF de arquitectura](docs/EconMemory_Arquitectura.pdf)** · [Flujo animado](docs/assets/arquitectura.gif) · [Decisiones técnicas](docs/ARQUITECTURA.md)
+**[PDF de arquitectura C21](docs/EconMemory_Arquitectura.pdf)** · [Flujo animado de la base C20](docs/assets/arquitectura.gif) · [Decisiones técnicas](docs/ARQUITECTURA.md)
 
 - **Ingesta previa:** adquisición de fuentes, extracción de fragmentos y normalización de series con metadatos de procedencia.
 - **Ruta documental:** BM25 local, reformulación bilingüe, filtro temporal y síntesis con citas. El mismo modelo audita las afirmaciones.
@@ -40,7 +40,7 @@ C21 conserva C20-UAX y el snapshot congelado. Añade cobertura parcial explícit
 
 ## Ejecución local
 
-El chatbot incluye historial, modo claro/oscuro, tablas, gráficos, referencias desplegables y exportación de las cinco respuestas a Excel. Se utiliza durante la defensa en el ordenador del autor, en `http://127.0.0.1:8765`.
+El chatbot incluye historial, modo claro/oscuro, tablas, gráficos, referencias desplegables y exportación de las cinco respuestas a Excel. La variante C21 se ejecuta en el ordenador del autor, en `http://127.0.0.1:8766`; C20 (puerto 8765) permanece como respaldo.
 
 | Componente | Código |
 |---|---|
@@ -66,15 +66,16 @@ Instalar dependencias (Windows):
 .venv\Scripts\python.exe scripts\restaurar_snapshot.py "RUTA\EconMemory_C20_UAX_Entrega.zip"
 ```
 
-El restaurador verifica las 403 huellas de [FREEZE.json](FREEZE.json) y coloca los archivos en `.econmemory-local/`, que no se publica. Después, abrir **[INICIAR_LOCAL.cmd](INICIAR_LOCAL.cmd)** con doble clic. Introducir la clave API en la ventana de inicio; si se deja vacía, sólo están disponibles las consultas compatibles con la ruta local y la recuperación de candidatos.
+El restaurador verifica las 403 huellas de [FREEZE.json](FREEZE.json) y coloca los archivos en `.econmemory-local/`, que no se publica. Después, abrir **[INICIAR_C21.cmd](INICIAR_C21.cmd)** con doble clic. Para la versión congelada C20, abrir [INICIAR_LOCAL.cmd](INICIAR_LOCAL.cmd). Introducir la clave API en la ventana de inicio; si se deja vacía, sólo están disponibles las consultas compatibles con la ruta local y la recuperación de candidatos.
 
 En Linux/macOS, el procedimiento equivalente es:
 
 ```bash
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python scripts/restaurar_snapshot.py "/ruta/EconMemory_C20_UAX_Entrega.zip"
+cp -R experimental/c21 .econmemory-local/c21
 cd .econmemory-local
-../.venv/bin/python uax.py
+../.venv/bin/python -m c21.server
 ```
 
 La instalación local ya preparada en el ordenador del autor no requiere volver a restaurar el corpus. La clave API nunca se incluye en GitHub.
@@ -88,7 +89,7 @@ La instalación local ya preparada en el ordenador del autor no requiere volver 
 | C18 → C19 · 18 preguntas comunes | **7,22 → 8,33** | Comparación emparejada |
 | C20-UAX · pruebas locales | **63/63** | Sin llamadas API nuevas |
 
-C19 verificó 134/134 citas textuales; una rúbrica más estricta de coherencia en las 20 inéditas produce 8,00/10. Las cohortes distintas no son directamente comparables. C20 no tiene una nueva calificación generativa. [Resultados, métricas y límites](docs/RESULTADOS.md) · [Pruebas reproducibles](tests/).
+C19 verificó 134/134 citas textuales; una rúbrica más estricta de coherencia en las 20 inéditas produce 8,00/10. Las cohortes distintas no son directamente comparables. C20 no tiene una nueva calificación generativa. C21 superó pruebas locales de regresión, cobertura parcial, síntesis comparativa, HTTP y Excel; no se le atribuye una puntuación generativa global. [Resultados, métricas y límites](docs/RESULTADOS.md) · [Pruebas reproducibles](tests/).
 
 ## Estructura del proyecto
 

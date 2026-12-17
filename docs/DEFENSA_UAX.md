@@ -2,7 +2,7 @@
 
 ## Demostración en directo
 
-El autor ejecuta el lanzador de Windows con el corpus privado instalado. En una copia del repositorio con el snapshot restaurado y el entorno activo, la misma interfaz se inicia con `python uax.py` desde `.econmemory-local/`. El modelo configurado en `baseline/C16/runner.py` es gpt-6-luna, con esfuerzo none y sin herramientas de navegación. La clave se introduce en la ventana de inicio y queda en memoria. Cada turno se interpreta de forma independiente.
+El autor ejecuta el lanzador de Windows con el corpus privado instalado. En una copia del repositorio con el snapshot restaurado, C21 se inicia con `INICIAR_C21.cmd` (puerto 8766). C20 permanece como respaldo con `INICIAR_LOCAL.cmd` (puerto 8765). Cierra la aplicación y reiníciala si un fallo previo de API bloquea la sesión. El modelo configurado en `baseline/C16/runner.py` es gpt-6-luna, con esfuerzo none y sin herramientas de navegación. La clave se introduce en la ventana de inicio y queda en memoria. Cada turno se interpreta de forma independiente.
 
 1. Abrir la conversación «Demostración UAX». Verificar que está vacía. Si contiene ensayos anteriores, abrir una conversación nueva.
 2. Introducir cada pregunta del profesor sin reformularla. Revisar la latencia al pie, la referencia junto a cada afirmación y el panel de metodología para consultar los datos de entrada.
