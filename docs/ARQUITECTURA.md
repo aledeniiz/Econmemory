@@ -1,6 +1,6 @@
 # Arquitectura y decisiones de diseño · C21
 
-C21 es una capa opcional sobre el motor y snapshot C20-UAX congelados. [Diagrama PDF actualizado](EconMemory_Arquitectura.pdf). Las cifras de inventario se mantienen porque C21 no añade fuentes.
+C21 es la versión actual de la aplicación de entrega, construida como una capa sobre el motor y snapshot C20-UAX congelados; C20 queda como respaldo. El código de C21 está en [c21/](../c21/). [Diagrama PDF actualizado](EconMemory_Arquitectura.pdf). Las cifras de inventario se mantienen porque C21 no añade fuentes.
 
 ## Separación de responsabilidades
 

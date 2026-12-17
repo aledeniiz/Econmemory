@@ -71,7 +71,7 @@ def main():
         (stage / "results" / "c20").mkdir(parents=True, exist_ok=True)
         stage.rename(DEST)
     print(f"Snapshot C20 verificado: {len(manifest)} archivos ({from_repo} del repositorio, {from_zip} privados).")
-    print(f"Instalacion preparada en {DEST.name}. En Windows, abre INICIAR_LOCAL.cmd.")
+    print(f"Instalacion preparada en {DEST.name}. En Windows, abre INICIAR_C21.cmd (actual) o INICIAR_C20_RESPALDO.cmd (respaldo).")
 
 if __name__ == "__main__":
     main()

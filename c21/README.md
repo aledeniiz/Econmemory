@@ -1,6 +1,6 @@
-# EconMemory C21 · variante experimental
+# EconMemory C21 · aplicación actual de entrega
 
-C21 es una capa de ejecución opcional sobre el snapshot C20-UAX congelado.
+C21 es la aplicación actual de entrega, construida sobre el snapshot C20-UAX congelado. El único modelo lingüístico es `gpt-6-luna`.
 No modifica SQLite, los documentos originales, los validadores C20, el
 modelo ni la sesión de C20. Usa el puerto local 8766 y un historial independiente.
 
@@ -9,7 +9,7 @@ Con el snapshot privado ya restaurado, abre `INICIAR_C21.cmd` en la raíz.
 Si ya tienes EconMemory instalado con el iniciador individual de Windows,
 usa la actualización autónoma C21 entregada aparte. No necesita otra
 instalación de Python ni publicar la clave. Para volver a C20, cierra C21
-y utiliza el iniciador anterior.
+y utiliza `INICIAR_C20_RESPALDO.cmd` o el iniciador individual anterior.
 
 ## Mejoras generales
 - Planificación: instrucciones para preguntas históricas amplias, recuperación
@@ -33,6 +33,6 @@ sobre el snapshot real: regresión de consultas completas, cobertura parcial,
 bloqueo de operadores con datos incompletos, AST de pregunta compuesta,
 recuperación documental, HTTP, español, Excel y huellas SHA-256 de C20.
 Sin llamadas API. La calidad generativa histórica, incluida la crisis griega,
-requiere validación real con API; C21 no añade nuevas fuentes en esta revisión.
+requiere una evaluación generativa más amplia; el autor ha realizado ensayos manuales con API. C21 no añade nuevas fuentes en esta revisión. Las etiquetas internas «experimental» describen este alcance de evaluación, no la versión seleccionada para la entrega.
 Las respuestas históricas sin evidencia siguen absteniéndose. No es una
 evaluación de precisión global ni una garantía de mejora para todas las preguntas.

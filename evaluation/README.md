@@ -1,11 +1,14 @@
-# Evaluación y pruebas
+# Evaluación histórica y pruebas de C21
+
+**Versión actual:** C21. Los resultados numéricos de utilidad que siguen corresponden a C19, no a C21.
 
 El banco C19 consta de 18 casos de regresión y 20 preguntas inéditas. C20-UAX modifica el contrato de presentación/abstención y tres fallos puntuales del motor, sin repetir la evaluación generativa.
 
 - [c19_casos.csv](c19_casos.csv): 38 resultados por ID, cohorte, categoría, puntuación, coste, latencia, citas y estado. Se omiten preguntas, respuestas, citas originales y criterios privados.
 - [c19_categorias.csv](c19_categorias.csv): resultados agregados por categoría.
 - [c19_metricas.json](c19_metricas.json): cálculo reproducible de utilidad, comparación emparejada y cifras verificadas.
-- [pruebas_c20.md](pruebas_c20.md): pruebas locales realmente ejecutadas.
+- [pruebas_c21.md](pruebas_c21.md): pruebas específicas de la versión actual C21.
+- [pruebas_c20.md](pruebas_c20.md): pruebas locales de la base congelada C20-UAX.
 
 ## Resultados C19 por categoría, 38 preguntas
 

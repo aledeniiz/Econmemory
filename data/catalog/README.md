@@ -1,6 +1,6 @@
 # Catálogo de conocimiento
 
-Estos archivos son **metadatos derivados del snapshot C20-UAX**; no contienen las observaciones individuales ni los fragmentos de texto. Fueron generados desde SQLite y el corpus real, no estimados.
+Estos archivos son **metadatos derivados del snapshot C20-UAX compartido por C21**; no contienen las observaciones individuales ni los fragmentos de texto. Fueron generados desde SQLite y el corpus real, no estimados.
 
 | Archivo | Granularidad | Campos |
 |---|---|---|

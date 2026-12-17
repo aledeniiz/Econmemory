@@ -10,9 +10,10 @@ Resumen de los ciclos registrados, separando las pruebas generativas reales de l
 | C19 | Contrastes históricos y recuperación de evidencia | 9,25/10 en 20 inéditas; 8,82/10 en 38; 8,33 en mismas 18 |
 | C20 | Correcciones puntuales de ranking, disponibilidad y carencias redundantes | 58 pruebas locales, integración HTTP |
 | C20-UAX | Contrato literal de abstención, recuperación de parte respaldada y verificación académica | 63 pruebas locales; 0 llamadas API nuevas |
+| **C21 (versión actual de entrega)** | Cobertura parcial, síntesis comparativa, planificación y recuperación reforzada; base C20 intacta | Pruebas locales específicas superadas y ensayos manuales; sin nueva puntuación generativa global |
 | Presentación del repositorio | Catálogos derivados, métricas por categoría, documentación y organización | Sin modificar el motor congelado |
 
-Las preguntas y rúbricas de evaluación se mantienen separadas del sistema y la publicación pública no contiene los textos completos. Las muestras inéditas de distintos ciclos no son una comparación emparejada; sí lo son las 18 preguntas C18/C19. La última nota generativa es C19, no C20-UAX.
+Las preguntas y rúbricas de evaluación se mantienen separadas del sistema y la publicación pública no contiene los textos completos. Las muestras inéditas de distintos ciclos no son una comparación emparejada; sí lo son las 18 preguntas C18/C19. La última puntuación de una cohorte generativa formal corresponde a C19, no a C20-UAX ni C21. [Flujo animado histórico de C20](assets/arquitectura.gif).
 
 ## Aprendizajes
 
@@ -24,4 +25,4 @@ Las preguntas y rúbricas de evaluación se mantienen separadas del sistema y la
 
 ## Criterio de cierre
 
-No abrir más ciclos de reingeniería sin un caso de fallo nuevo. Priorizar prueba generativa de la versión final, demostración e informe de cinco preguntas desconocidas.
+No abrir más ciclos de reingeniería sin un caso de fallo nuevo. Priorizar la demostración de C21, demostración e informe de cinco preguntas desconocidas.
