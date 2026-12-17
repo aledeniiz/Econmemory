@@ -21,6 +21,10 @@ Un asistente de investigación sobre historia y datos económicos desde 1900 has
 
 El snapshot incluye **87 familias de indicadores y 733 identificadores de territorios y agregados**. [Consultar catálogo y procedencia](data/catalog/README.md).
 
+**[Guía de defensa, trazabilidad y pruebas del anexo](docs/DEFENSA_UAX.md)**
+
+Las consultas simples y series compatibles pasan directamente a Python y SQLite. Las demás siguen el plan del modelo.
+
 ## Arquitectura
 
 [![Arquitectura de EconMemory: flujo documental y cuantitativo](docs/assets/arquitectura.jpg)](docs/EconMemory_Arquitectura.pdf)
@@ -43,7 +47,7 @@ La interfaz definitiva se ejecuta en el navegador del autor durante la defensa. 
 |---|---|
 | Interfaz HTML, CSS y JavaScript | [local_web/](local_web/) |
 | Backend HTTP local | [local_server.py](local_server.py) |
-| Inicio asistido y comprobación de API | [local_launcher.py](local_launcher.py) |
+| Consulta directa e integración C20 | [uax.py](uax.py) |
 | Lanzador Windows del proyecto | [INICIAR_LOCAL.cmd](INICIAR_LOCAL.cmd) |
 
 ### Demostración académica
@@ -61,7 +65,7 @@ python -m venv .venv
 python restaurar_snapshot.py RUTA/EconMemory_C20_UAX_Entrega.zip
 ```
 
-En Windows, ejecutar `INICIAR_LOCAL.cmd`; en Linux/macOS, ejecutar `python local_launcher.py` desde el entorno virtual. El lanzador verifica el acceso al modelo antes de abrir la aplicación. La alternativa sin API, `python local_server.py --offline`, recupera candidatos reales pero no elabora una respuesta generativa.
+En Windows, ejecutar `INICIAR_LOCAL.cmd`; en Linux/macOS, ejecutar `python uax.py` desde el entorno virtual. El lanzador solicita la clave en el equipo del autor. La alternativa sin API, `python local_server.py --offline`, recupera candidatos reales pero no elabora una respuesta generativa.
 
 El snapshot completo (fuentes originales, SQLite y fragmentos) se distribuye de forma privada porque no se han comprobado todos los derechos de redistribución. `FREEZE.json` permite comprobar sus huellas SHA-256. El repositorio **no simula respuestas ni publica credenciales**.
 

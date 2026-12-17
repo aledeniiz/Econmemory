@@ -14,8 +14,8 @@ if not exist "data\chunks.jsonl" (
   exit /b 1
 )
 if exist ".venv\Scripts\python.exe" (
-  ".venv\Scripts\python.exe" local_launcher.py
+  ".venv\Scripts\python.exe" uax.py
 ) else (
-  py -3 local_launcher.py
+  py -3 uax.py
 )
 if errorlevel 1 pause
