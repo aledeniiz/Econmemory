@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# EconMemory: datos congelados y salidas privadas (entrega separada)
+/data/raw/
+/data/text/
+/data/economics.sqlite
+/data/chunks.jsonl
+/data/coverage.csv
+/baseline/**/data/
+/notebooks/*.ipynb
+/results/
+*.key
+*.tmp
+*.zip
+*.xlsx
