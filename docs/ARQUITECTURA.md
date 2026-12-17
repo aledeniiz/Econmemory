@@ -7,7 +7,9 @@ flowchart LR
    F["Fuentes oficiales y académicas"] --> I["Ingesta previa"]
    I --> S["SQLite y catálogo"]
    I --> T["Fragmentos con metadatos"]
-   Q["Pregunta"] --> P["Plan JSON · LLM único"]
+   Q["Pregunta"] --> L{"Reglas compatibles"}
+   L -->|Sí| C
+   L -->|No| P["Plan JSON · LLM único"]
    P --> C["Cálculo Python / SQLite"]
    P --> B["BM25 / filtro de episodio"]
    S --> C
@@ -30,15 +32,15 @@ flowchart LR
 
 ## Recorrido de una pregunta
 
-1. El motor pide al LLM un plan JSON con subtareas y, para las cuantitativas, indicadores, entidades, unidad y periodo.
+1. Las consultas sencillas que encajan con las reglas locales se resuelven directamente en SQLite y Python. Para el resto, el motor pide al LLM un plan JSON con subtareas y, para las cuantitativas, indicadores, entidades, unidad y periodo.
 2. Cada subtarea cuantitativa ejecuta las operaciones admitidas en `quant.py`; cada subtarea documental recupera fragmentos mediante `retrieval.py`.
 3. El mismo modelo redacta afirmaciones citadas cuando hay evidencia documental.
 4. Se validan referencias literales, compatibilidad del episodio y soporte. Los resultados cuantitativos conservan inputs, unidades y operaciones.
-5. Se integra lo verificado, con abstención explícita para la parte sin respaldo. La capa web y el notebook usan el mismo motor.
+5. Se integra lo verificado, con abstención explícita para la parte sin respaldo. La interfaz local usa el motor congelado.
 
 ## Frontera de ejecución
 
-El LLM es `gpt-6-luna` mediante API Responses; no se usa otro LLM ni API documental durante las consultas. La clave permanece en el servidor. La web operativa usa un servidor HTTP individual en loopback. GitHub contiene el código y los catálogos; los datos congelados se restauran con huellas verificables. El notebook autónomo conserva su propio runtime.
+El LLM es `gpt-6-luna` mediante API Responses; no se usa otro LLM ni API documental durante las consultas. La clave permanece en el servidor. La web operativa usa un servidor HTTP individual en loopback. GitHub contiene el código y los catálogos; los datos congelados se restauran con huellas verificables. La organización del repositorio se separa de las rutas operativas: el restaurador reconstruye el snapshot en `.econmemory-local/` y verifica las huellas SHA-256.
 
 ## Validación académica
 

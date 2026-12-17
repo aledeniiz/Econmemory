@@ -248,3 +248,7 @@ __marimo__/
 !.env.example
 local_history/
 *.pyz
+
+# Instalaciones privadas restauradas; no publicar datos ni historial
+/.econmemory-local/
+/.econmemory-stage-*/

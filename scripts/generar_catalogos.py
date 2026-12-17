@@ -7,7 +7,7 @@ def write_csv(path,columns,rows):
         writer=csv.writer(f);writer.writerow(columns);writer.writerows(rows)
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--snapshot',type=Path,default=ROOT)
+    parser.add_argument('--snapshot',type=Path,default=ROOT/'.econmemory-local')
     parser.add_argument('--output',type=Path,default=ROOT/'data/catalog')
     args=parser.parse_args();d=args.snapshot/'data';o=args.output;o.mkdir(parents=True,exist_ok=True)
     with sqlite3.connect((d/'economics.sqlite').resolve().as_uri()+'?mode=ro',uri=True) as db:

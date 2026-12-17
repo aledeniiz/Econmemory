@@ -17,4 +17,4 @@ Desde la raíz, tras restaurar el snapshot:
 python scripts/generar_catalogos.py
 ```
 
-Los archivos de `docs/results/` son inventarios históricos de construcción; los de esta carpeta cuentan directamente el snapshot C20-UAX. No cambiar las rutas de los archivos operativos porque el motor congelado depende de ellas.
+Los archivos de `docs/results/` son inventarios históricos de construcción; los de esta carpeta cuentan directamente el snapshot C20-UAX. El restaurador reconstruye las rutas operativas originales en `.econmemory-local/`, de forma que el motor congelado no cambia.

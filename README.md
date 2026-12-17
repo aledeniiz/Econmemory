@@ -5,129 +5,126 @@
 **Alejandro Déniz Solana** · Grado en Ingeniería Matemática  
 Universidad Alfonso X el Sabio · Aprendizaje Automático · Curso 2026–2027
 
-[Arquitectura](#arquitectura) · [Aplicación](#aplicación-local) · [Evaluación](#evaluación) · [Código y documentación](#estructura-del-proyecto)
+[Arquitectura](#arquitectura) · [Ejecución](#ejecución-local) · [Evaluación](#evaluación) · [Documentación](#documentación)
 
 </div>
 
 ---
 
-## ¿Qué es EconMemory?
+## EconMemory
 
-Un asistente de investigación sobre historia y datos económicos desde 1900 hasta la actualidad, **según la cobertura real de sus fuentes**. El objetivo es que cada respuesta pueda contrastarse: el modelo interpreta y sintetiza; Python calcula con observaciones reales; el sistema publica las evidencias disponibles o se abstiene.
+Asistente de investigación económica e histórica desde 1900 hasta la actualidad, sujeto a la cobertura real de sus fuentes. **El modelo interpreta y sintetiza; Python calcula; las evidencias permiten contrastar las respuestas.**
 
 | 725.592 | 9.914 | 7.906 | 177 |
 |:---:|:---:|:---:|:---:|
 | Observaciones estadísticas | Series económicas | Fragmentos documentales | Fuentes documentales |
 
-El snapshot incluye **87 familias de indicadores y 733 identificadores de territorios y agregados**. [Consultar catálogo y procedencia](data/catalog/README.md).
-
-**[Guía de defensa, trazabilidad y pruebas del anexo](docs/DEFENSA_UAX.md)**
-
-Las consultas simples y series compatibles pasan directamente a Python y SQLite. Las demás siguen el plan del modelo.
+El snapshot incluye 87 familias de indicadores y 733 identificadores geográficos (países, territorios y agregados). [Consultar el catálogo de conocimiento](data/catalog/README.md).
 
 ## Arquitectura
 
 [![Arquitectura de EconMemory: ingesta previa, recuperación documental BM25 y ruta cuantitativa SQLite](docs/assets/arquitectura.jpg)](docs/EconMemory_Arquitectura.pdf)
 
-**[Abrir PDF de arquitectura (A4 horizontal, una página)](docs/EconMemory_Arquitectura.pdf)** · [Descripción técnica](docs/ARQUITECTURA.md) · [Ver flujo animado](docs/assets/arquitectura.gif)
+**[PDF de arquitectura](docs/EconMemory_Arquitectura.pdf)** · [Flujo animado](docs/assets/arquitectura.gif) · [Decisiones técnicas](docs/ARQUITECTURA.md)
 
-El RAG tiene dos rutas complementarias:
+- **Ingesta previa:** adquisición de fuentes, extracción de fragmentos y normalización de series con metadatos de procedencia.
+- **Ruta documental:** BM25 local, reformulación bilingüe, filtro temporal y síntesis con citas. El mismo modelo audita las afirmaciones.
+- **Ruta cuantitativa:** las consultas simples compatibles se resuelven sin llamar al modelo. Para las demás, el modelo interpreta un plan JSON; SQLite comprueba la cobertura y Python ejecuta operaciones admitidas con `Decimal`.
+- **Abstención:** se identifica explícitamente lo que no se puede justificar. No hay búsqueda web ni APIs de recuperación durante las consultas.
 
-- **Documental:** recuperación BM25 local, reformulación bilingüe, ranking y filtro por episodio. Un único LLM redacta afirmaciones citadas y audita su soporte.
-- **Cuantitativa:** el mismo LLM propone un plan JSON; SQLite comprueba la cobertura y Python ejecuta operaciones de un AST cerrado mediante aritmética `Decimal`. No se delegan los cálculos al texto generativo.
-- **Validación y abstención:** las referencias, periodos y magnitudes deben corresponder a la evidencia. La parte no sustentada se omite o identifica explícitamente.
+Único LLM: **`gpt-6-luna`**. El control de citas literal y la auditoría con el mismo modelo no garantizan la exactitud semántica absoluta.
 
-El modelo congelado es `gpt-6-luna`. El corpus y los cálculos son locales: durante las consultas no se utilizan APIs de fuentes económicas ni buscadores externos.
+## Ejecución local
 
-## Aplicación local
+El chatbot incluye historial, modo claro/oscuro, tablas, gráficos, referencias desplegables y exportación de las cinco respuestas a Excel. Se utiliza durante la defensa en el ordenador del autor, en `http://127.0.0.1:8765`.
 
-La interfaz definitiva se ejecuta en el navegador del autor durante la defensa. Incluye historial de conversaciones, modo claro/oscuro, referencias desplegables, tablas, gráficos, operaciones y exportación de las cinco respuestas a Excel. El servidor escucha en `127.0.0.1:8765`.
-
-| Acceso | Archivo |
+| Componente | Código |
 |---|---|
-| Interfaz HTML, CSS y JavaScript | [local_web/](local_web/) |
-| Backend HTTP local | [local_server.py](local_server.py) |
-| Consulta directa e integración C20 | [uax.py](uax.py) |
-| Lanzador Windows del proyecto | [INICIAR_LOCAL.cmd](INICIAR_LOCAL.cmd) |
+| Interfaz web | [local_web/](local_web/) |
+| API local y consultas directas | [scripts/runtime/](scripts/runtime/) |
+| Motor congelado | [econmemory/](econmemory/) |
+| Ingesta y normalización | [scripts/ingesta/](scripts/ingesta/) |
 
-### Demostración académica
+### Reproducir con el snapshot privado
 
-La ejecución real y las preguntas de evaluación se realizan **en el ordenador del autor**, con una credencial API privada. GitHub contiene el código revisable, los catálogos y la documentación; no se publica la API ni hay un backend de pago accesible desde internet.
+Requisitos: Python 3.11–3.12 y el paquete autorizado `EconMemory_C20_UAX_Entrega.zip`. GitHub contiene el código y los inventarios públicos; el corpus y las observaciones completas se distribuyen por separado, sin publicar credenciales ni originales con derechos no comprobados.
 
-El instalador privado `EconMemory_Instalador.pyz` contiene el snapshot exacto y el lanzador local original. Para reproducir desde este repositorio con acceso autorizado al snapshot:
+Desde la raíz del repositorio:
 
 ```bash
-git clone https://github.com/aledeniiz/Econmemory.git
-cd Econmemory
 python -m venv .venv
-# Windows: .venv\Scripts\python.exe -m pip install -r requirements.txt
-# Linux/macOS: .venv/bin/python -m pip install -r requirements.txt
-python restaurar_snapshot.py RUTA/EconMemory_C20_UAX_Entrega.zip
 ```
 
-En Windows, ejecutar `INICIAR_LOCAL.cmd`; en Linux/macOS, ejecutar `python uax.py` desde el entorno virtual. El lanzador solicita la clave en el equipo del autor. La alternativa sin API, `python local_server.py --offline`, recupera candidatos reales pero no elabora una respuesta generativa.
+Instalar dependencias (Windows):
 
-El snapshot completo (fuentes originales, SQLite y fragmentos) se distribuye de forma privada porque no se han comprobado todos los derechos de redistribución. `FREEZE.json` permite comprobar sus huellas SHA-256. El repositorio **no simula respuestas ni publica credenciales**.
+```bat
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe scripts\restaurar_snapshot.py "RUTA\EconMemory_C20_UAX_Entrega.zip"
+```
+
+El restaurador verifica las 403 huellas de [FREEZE.json](FREEZE.json) y coloca los archivos en `.econmemory-local/`, que no se publica. Después, abrir **[INICIAR_LOCAL.cmd](INICIAR_LOCAL.cmd)** con doble clic. Introducir la clave API en la ventana de inicio; si se deja vacía, sólo están disponibles las consultas compatibles con la ruta local y la recuperación de candidatos.
+
+En Linux/macOS, el procedimiento equivalente es:
+
+```bash
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/restaurar_snapshot.py "/ruta/EconMemory_C20_UAX_Entrega.zip"
+cd .econmemory-local
+../.venv/bin/python uax.py
+```
+
+La instalación local ya preparada en el ordenador del autor no requiere volver a restaurar el corpus. La clave API nunca se incluye en GitHub.
 
 ## Evaluación
 
 | Evidencia | Resultado | Alcance |
 |---|---:|---|
-| C19 · 20 preguntas inéditas | **9,25 / 10** | Rúbrica interna de utilidad |
-| C19 · 38 preguntas | **8,82 / 10** | 18 regresión y 20 inéditas |
-| C18 → C19 · mismas 18 preguntas | **7,22 → 8,33** | Comparación emparejada |
-| C20-UAX · pruebas locales | **63 / 63** | Sin nuevas llamadas de pago |
+| C19 · 20 inéditas | **9,25/10** | Rúbrica interna de utilidad |
+| C19 · 38 preguntas | **8,82/10** | Regresión e inéditas |
+| C18 → C19 · 18 preguntas comunes | **7,22 → 8,33** | Comparación emparejada |
+| C20-UAX · pruebas locales | **63/63** | Sin llamadas API nuevas |
 
-C19 verificó 134/134 citas textuales; una rúbrica más estricta de coherencia en las 20 inéditas produce 8,00/10. Las evaluaciones no equivalen a una nota externa y las muestras distintas no son directamente comparables. C20-UAX conserva el motor y la base de conocimiento; no se le atribuye una nueva puntuación generativa.
-
-[Resultados y limitaciones](docs/RESULTADOS.md) · [Registros y métricas](evaluation/README.md) · [Bitácora de evolución](docs/BITACORA.md)
+C19 verificó 134/134 citas textuales; una rúbrica más estricta de coherencia en las 20 inéditas produce 8,00/10. Las cohortes distintas no son directamente comparables. C20 no tiene una nueva calificación generativa. [Resultados, métricas y límites](docs/RESULTADOS.md) · [Pruebas reproducibles](tests/).
 
 ## Estructura del proyecto
 
 ```text
-Econmemory/
-├── econmemory/          Motor: interpretación, recuperación, cálculo y validación
-├── local_web/           Interfaz definitiva (HTML/CSS/JS)
-├── data/
-│   └── catalog/         Inventarios de fuentes y cobertura
-├── evaluation/          Evaluación C19 y pruebas C20-UAX
-├── docs/                Arquitectura, memoria, resultados y defensa
-│   ├── assets/           Banner y vista previa del esquema
-│   └── EconMemory_Arquitectura.pdf
-├── scripts/             Utilidades de auditoría
+EconMemory/
+├── baseline/            Dependencias históricas necesarias del motor
+├── data/                Catálogos e inventario de fuentes
+├── docs/                Arquitectura, memoria y defensa
+├── econmemory/          Motor de recuperación, cálculo y validación
+├── evaluation/          Métricas y resultados de pruebas
+├── local_web/           Interfaz definitiva HTML/CSS/JS
+├── scripts/             Ingesta, runtime, restauración y auditoría
 ├── tests/               Regresiones y contrato académico
-├── baseline/            Componentes heredados necesarios
-├── local_server.py      Backend local
-├── local_launcher.py    Arranque y diagnóstico de conexión
-├── INICIAR_LOCAL.cmd    Lanzador Windows
-├── restaurar_snapshot.py
-├── requirements.txt
-└── FREEZE.json
+├── .gitignore
+├── FREEZE.json          Manifiesto del snapshot original
+├── INICIAR_LOCAL.cmd    Lanzador de Windows
+├── README.md
+└── requirements.txt
 ```
 
-El historial del repositorio conserva prototipos previos (`web/`, `studio/` y experimentos de despliegue). Para la entrega se utiliza exclusivamente la versión **local**.
+La estructura pública agrupa el código auxiliar sin cambiar sus bytes congelados. El restaurador conserva automáticamente las rutas operativas originales en la instalación privada.
 
 ## Documentación
 
 | Documento | Contenido |
 |---|---|
-| [PDF de arquitectura](docs/EconMemory_Arquitectura.pdf) | Diagrama visual del RAG híbrido en una página |
-| [Arquitectura técnica](docs/ARQUITECTURA.md) | Componentes y contratos |
-| [Entrega UAX](docs/ENTREGA_UAX.md) | Requisitos académicos |
-| [Catálogo de datos](data/catalog/README.md) | Inventarios, indicadores y fuentes |
-| [Evaluación](evaluation/README.md) | Métricas y pruebas verificables |
-| [Guion de defensa](docs/GUION_Y_PREGUNTAS.md) | Exposición y preguntas técnicas |
+| [Guía de defensa UAX](docs/DEFENSA_UAX.md) | Cinco minutos de presentación, trazabilidad y demostración |
+| [Arquitectura técnica](docs/ARQUITECTURA.md) | Procesos y justificación de decisiones |
+| [Entrega UAX](docs/ENTREGA_UAX.md) | Matriz de requisitos académicos |
+| [Catálogo de datos](data/catalog/README.md) | Cobertura y fuentes |
+| [Evaluación](evaluation/README.md) | Métricas verificables |
+| [Bitácora de evolución](docs/BITACORA.md) | Desarrollo y cambios del motor |
+| [Guion de preguntas](docs/GUION_Y_PREGUNTAS.md) | Preparación técnica de la exposición |
 
-### Limitaciones
-
-Cobertura desigual por país, fecha y serie; originales históricos parcialmente ausentes; auditoría semántica realizada con el mismo LLM, no independiente. La coincidencia literal de una cita no garantiza causalidad. La ejecución generativa depende de la disponibilidad y crédito del modelo; el control presupuestario local es estimativo.
+**Limitaciones:** cobertura desigual por indicador, territorio y periodo; algunos originales históricos no están incluidos; auditoría semántica no independiente; la generación requiere conectividad y crédito de la API. El control presupuestario es estimativo. Las cinco respuestas de la defensa deben obtenerse en directo, sin simulación.
 
 ---
 
 <div align="center">
 
 **EconMemory · UAX · 2026–2027**
-
-Memoria económica basada en evidencias, no en intuiciones.
 
 </div>

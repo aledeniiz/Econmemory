@@ -2,7 +2,7 @@
 
 ## Demostración en directo
 
-El autor ejecuta el lanzador de Windows con el corpus privado instalado. En una copia del repositorio con el snapshot restaurado y el entorno activo, la misma interfaz se inicia con `python uax.py`. El modelo configurado en `baseline/C16/runner.py` es gpt-6-luna, con esfuerzo none y sin herramientas de navegación. La clave se introduce en la ventana de inicio y queda en memoria. Cada turno se interpreta de forma independiente.
+El autor ejecuta el lanzador de Windows con el corpus privado instalado. En una copia del repositorio con el snapshot restaurado y el entorno activo, la misma interfaz se inicia con `python uax.py` desde `.econmemory-local/`. El modelo configurado en `baseline/C16/runner.py` es gpt-6-luna, con esfuerzo none y sin herramientas de navegación. La clave se introduce en la ventana de inicio y queda en memoria. Cada turno se interpreta de forma independiente.
 
 1. Abrir la conversación «Demostración UAX». Verificar que está vacía. Si contiene ensayos anteriores, abrir una conversación nueva.
 2. Introducir cada pregunta del profesor sin reformularla. Revisar la latencia al pie, la referencia junto a cada afirmación y el panel de metodología para consultar los datos de entrada.
@@ -28,7 +28,7 @@ El autor ejecuta el lanzador de Windows con el corpus privado instalado. En una 
 | CSV y Excel | FRED aporta series CSV como UNRATE. Maddison 2020 aporta series históricas en XLSX. Se normalizan antes de consultar. |
 | SQLite | Las tablas series y obs conservan definiciones y observaciones. El motor abre la base en modo de solo lectura y aplica funciones permitidas con Decimal. |
 
-[Inventario](../data/catalog/README.md) · [Ingesta](../ingest.py) · [Construcción](../build.py) · [Recuperación](../econmemory/retrieval.py) · [Generación y validación](../econmemory/engine.py)
+[Inventario](../data/catalog/README.md) · [Ingesta](../scripts/ingesta/ingest.py) · [Construcción](../scripts/ingesta/build.py) · [Recuperación](../econmemory/retrieval.py) · [Generación y validación](../econmemory/engine.py)
 
 ## Qué recibe el modelo
 
@@ -43,4 +43,4 @@ Las consultas directas compatibles se calculan sin llamadas. Para las demás, el
 
 ## Pruebas y alcance
 
-Ejecutar `python test_uax_live.py` con los datos restaurados. Se comprobaron seis consultas locales, incluidas las preguntas 4, 7 y 8 del anexo, con 8, 15 y 48 filas respectivamente. Se verificaron número de filas, presencia de URL, abstención parcial en los agregados ensayados y ausencia de llamadas al modelo. Estas comprobaciones no evalúan la calidad de las explicaciones históricas. Las [pruebas originales](../evaluation/README.md) corresponden al motor congelado. La prueba en vivo requiere la sesión del autor y las cinco preguntas reales.
+Ejecutar `python test_uax_live.py` desde `.econmemory-local/`, con los datos restaurados. Se comprobaron seis consultas locales, incluidas las preguntas 4, 7 y 8 del anexo, con 8, 15 y 48 filas respectivamente. Se verificaron número de filas, presencia de URL, abstención parcial en los agregados ensayados y ausencia de llamadas al modelo. Estas comprobaciones no evalúan la calidad de las explicaciones históricas. Las [pruebas originales](../evaluation/README.md) corresponden al motor congelado. La prueba en vivo requiere la sesión del autor y las cinco preguntas reales.

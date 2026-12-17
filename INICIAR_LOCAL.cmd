@@ -2,19 +2,21 @@
 setlocal
 title EconMemory C20-UAX
 set "PYTHONUTF8=1"
-cd /d "%~dp0"
-if not exist "data\economics.sqlite" (
-  echo Falta el snapshot privado. Consulta el README y restaura el paquete del autor.
+set "RAIZ=%~dp0"
+cd /d "%RAIZ%"
+if not exist ".econmemory-local\data\economics.sqlite" (
+  echo Falta restaurar el snapshot privado. Consulta las instrucciones del README.
   pause
   exit /b 1
 )
-if not exist "data\chunks.jsonl" (
+if not exist ".econmemory-local\data\chunks.jsonl" (
   echo Falta el corpus documental privado.
   pause
   exit /b 1
 )
-if exist ".venv\Scripts\python.exe" (
-  ".venv\Scripts\python.exe" uax.py
+cd /d "%RAIZ%.econmemory-local"
+if exist "%RAIZ%.venv\Scripts\python.exe" (
+  "%RAIZ%.venv\Scripts\python.exe" uax.py
 ) else (
   py -3 uax.py
 )
