@@ -1,0 +1,143 @@
+dataset,familia,unidad,frecuencia,series,territorios,observaciones,primer_periodo,ultimo_periodo
+EIA_OIL_DATAHUB,brent,USD corrientes por barril (FOB),A,1,1,39,1987-01-01,2025-01-01
+EIA_OIL_DATAHUB,brent,USD corrientes por barril (FOB),M,1,1,474,1987-05-01,2026-10-01
+EIA_OIL_DATAHUB,wti,USD corrientes por barril (FOB),A,1,1,40,1986-01-01,2025-01-01
+EIA_OIL_DATAHUB,wti,USD corrientes por barril (FOB),M,1,1,490,1986-01-01,2026-10-01
+EUROSTAT,debt,% GDP general government EDP,A,31,31,950,1995,2025
+EUROSTAT,hicp_inflation,% annual HICP,A,45,45,1207,1996,2025
+EUROSTAT,unemployment,% labor force age15-74,A,37,37,623,2003,2025
+EUROSTAT_DEMOGRAPHIC_BALANCE_029,exact:dem_natural_change_crude_rate,por mil habitantes,A,6,6,156,2000-01-01,2025-01-01
+EUROSTAT_DEMOGRAPHIC_BALANCE_029,exact:dem_net_migration_adjusted_crude_rate,por mil habitantes,A,6,6,156,2000-01-01,2025-01-01
+EUROSTAT_DEMOGRAPHIC_BALANCE_029,exact:dem_total_change,personas,A,6,6,156,2000-01-01,2025-01-01
+EUROSTAT_DEMOGRAPHIC_BALANCE_029,exact:dem_total_change_crude_rate,por mil habitantes,A,6,6,156,2000-01-01,2025-01-01
+EUROSTAT_DEMOGRAPHIC_BALANCE_029,migration,personas,A,6,6,156,2000-01-01,2025-01-01
+EUROSTAT_DEMOGRAPHIC_BALANCE_029,natural,personas,A,6,6,156,2000-01-01,2025-01-01
+EUROSTAT_EDP_024,debt,% del PIB,A,6,6,156,2000-01-01,2025-01-01
+EUROSTAT_ENERGY_DEP_027,energy,% energía bruta disponible,A,6,6,150,2000-01-01,2024-01-01
+EUROSTAT_GERD_026,rd,% del PIB,A,3,3,45,2010-01-01,2024-01-01
+FRDP_SPAIN_2025,exact:consumo privado real,índice de volumen (2010=100),A,1,1,126,1900-01-01,2025-01-01
+FRDP_SPAIN_2025,exact:exportaciones reales,índice de volumen (2010=100),A,1,1,126,1900-01-01,2025-01-01
+FRDP_SPAIN_2025,exact:formacion bruta de capital fijo real,índice de volumen (2010=100),A,1,1,126,1900-01-01,2025-01-01
+FRDP_SPAIN_2025,exact:importaciones reales,índice de volumen (2010=100),A,1,1,126,1900-01-01,2025-01-01
+FRDP_SPAIN_2025,nominal_gdp,millones de euros corrientes,A,1,1,126,1900-01-01,2025-01-01
+FRDP_SPAIN_2025,nominal_gdppc,euros corrientes por habitante,A,1,1,126,1900-01-01,2025-01-01
+FRDP_SPAIN_2025,population,millones de personas,A,1,1,126,1900-01-01,2025-01-01
+FRDP_SPAIN_2025,real_gdp,índice de volumen (2010=100),A,1,1,126,1900-01-01,2025-01-01
+FRDP_SPAIN_2025,real_gdppc,índice de volumen (2010=100),A,1,1,126,1900-01-01,2025-01-01
+FRED,bond_yield,%,D,1,1,16223,1962-01-02,2026-12-15
+FRED,bond_yield,%,M,1,1,884,1953-04,2026-11
+FRED,brent,USD/barrel,D,1,1,9152,1987-05-20,2026-12-15
+FRED,cpi,index 1982-1984=100 SA,M,1,1,958,1947-01,2026-11
+FRED,exchange,USD per EUR,D,1,1,7007,1999-01-04,2026-12-11
+FRED,federal_debt,% GDP,Q,1,1,242,1966-Q1,2026-Q2
+FRED,growth,% annual,A,1,1,96,1930,2025
+FRED,industrial_production,index 2017=100 SA,M,1,1,1295,1919-01,2026-11
+FRED,money,billion USD SA,M,1,1,814,1959-01,2026-10
+FRED,nominal_gdp,billion USD SAAR,Q,1,1,319,1947-Q1,2026-Q3
+FRED,policy_rate,%,M,1,1,869,1954-07,2026-11
+FRED,real_gdp,billion chained 2017 USD SAAR,Q,1,1,319,1947-Q1,2026-Q3
+FRED,unemployment,% labor force,M,1,1,946,1948-01,2026-11
+FRED,wti,USD/barrel,D,1,1,9566,1986-01-02,2026-12-15
+FRED_008_EXCERPT,real_gdppc,USD constantes de 2010 según tabla FRED,A,2,2,132,1960-01-01,2025-01-01
+FRED_008_EXCERPT,unemployment,"porcentaje de la población activa de 15 años o más, sin ajuste estacional",A,1,1,64,1962-01-01,2025-01-01
+FRED_SEED,growth,percent change from previous year,A,1,1,30,1996-01-01,2025-01-01
+FRED_SEED,inflation,percent annual CPI change,A,4,4,263,1960-01-01,2025-01-01
+FRED_SEED,real_gdp,billions of chained 2017 USD,A,1,1,97,1929-01-01,2025-01-01
+FRED_SEED,real_gdp,millions of chained 2010 EUR,Q,1,1,124,1995-01-01,2025-10-01
+FRED_SEED,unemployment,percent of labour force,A,1,1,27,1999-01-01,2025-01-01
+GAPMINDER_EXCERPT,life,años,5Y,142,142,1704,1952-01-01,2007-01-01
+GAPMINDER_EXCERPT,population,personas,5Y,142,142,1704,1952-01-01,2007-01-01
+GAPMINDER_EXCERPT,ppp_gdppc,"dólares internacionales de 2005, PPA",5Y,142,142,1704,1952-01-01,2007-01-01
+GRUNFELD_PANEL,exact:capital fijo empresarial,"dólares de 1947, escala publicada",A,11,11,220,1935-01-01,1954-01-01
+GRUNFELD_PANEL,exact:inversion bruta empresarial,"dólares de 1947, escala publicada",A,11,11,220,1935-01-01,1954-01-01
+GRUNFELD_PANEL,exact:valor de mercado empresarial,"dólares de 1947, escala publicada",A,11,11,220,1935-01-01,1954-01-01
+IMF,debt,% GDP,A,226,226,7003,1980,2026
+IMF,growth,% annual,A,229,229,9810,1980,2026
+IMF,inflation,% annual,A,228,228,9703,1980,2026
+INE_ECV_029,household,% de hogares,A,1,1,3,2023-01-01,2025-01-01
+INE_ECV_029,persons,% de personas,A,1,1,3,2023-01-01,2025-01-01
+INTERWAR_INDUSTRIAL_UNEMP_TABLE,unemp_ind,% de trabajadores industriales,A,6,6,66,1926-01-01,1936-01-01
+INTERWAR_MPD2018_TABLE,historical_growth_pc,% anual,A,7,7,77,1926-01-01,1936-01-01
+LONGLEY_VINTAGE,exact:deflactor del pnb (longley),índice 1954=100,A,1,1,16,1947-01-01,1962-01-01
+LONGLEY_VINTAGE,exact:empleo total (longley),miles de personas,A,1,1,16,1947-01-01,1962-01-01
+LONGLEY_VINTAGE,exact:personal de las fuerzas armadas (longley),miles de personas,A,1,1,16,1947-01-01,1962-01-01
+LONGLEY_VINTAGE,exact:personas desempleadas (longley),miles de personas,A,1,1,16,1947-01-01,1962-01-01
+LONGLEY_VINTAGE,exact:pnb nominal (longley),millones USD corrientes,A,1,1,16,1947-01-01,1962-01-01
+LONGLEY_VINTAGE,exact:poblacion no institucionalizada de 14 anos o mas (longley),miles de personas,A,1,1,16,1947-01-01,1962-01-01
+MINNFED_CPI_TABLE,exact:indice de precios al consumo historico,índice publicado por Minneapolis Fed (base descrita como 1983=100),A,1,1,37,1913-01-01,1949-01-01
+MINNFED_CPI_TABLE,inflation,% anual publicado,A,1,1,36,1914-01-01,1949-01-01
+MPD2020,historical_gdppc,2011 international $/person,A,169,169,13642,1900,2018
+MPD2020,population,persons,A,169,169,14717,1900,2018
+MPD2020_REGIONS,historical_gdppc,2011 international $/person,A,9,9,129,1900,2018
+MPD2020_REGIONS,population,persons,A,9,9,117,1900,2018
+OECD,leading_indicator,IX AA transform=IX methodology=H base=nan,M,128,57,51838,1990-01,2026-11
+OECD,leading_indicator,IX NOR transform=IX methodology=H base=nan,M,153,22,65319,1990-01,2026-11
+OECD,leading_indicator,IX RT transform=IX methodology=H base=nan,M,22,22,9526,1990-01,2026-10
+OECD,leading_indicator,IX T transform=IX methodology=H base=nan,M,21,21,9084,1990-01,2026-08
+OECD,leading_indicator,IX TR transform=GY methodology=H base=nan,M,22,22,9351,1990-01,2026-10
+OECD,leading_indicator,IX TR transform=IX methodology=H base=nan,M,22,22,9423,1990-01,2026-10
+OECD,leading_indicator,IX Y transform=GY methodology=N base=nan,M,5,5,2200,1990-01,2026-08
+OECD,leading_indicator,IX Y transform=IX methodology=N base=nan,M,5,5,2200,1990-01,2026-08
+PLOTNINE_ECONOMICS,exact:consumo personal nominal,miles de millones USD nominales,M,1,1,574,1967-07-01,2015-04-01
+PLOTNINE_ECONOMICS,exact:duracion mediana del desempleo,semanas,M,1,1,574,1967-07-01,2015-04-01
+PLOTNINE_ECONOMICS,exact:personas desempleadas,miles de personas,M,1,1,574,1967-07-01,2015-04-01
+PLOTNINE_ECONOMICS,exact:tasa de ahorro personal,porcentaje,M,1,1,574,1967-07-01,2015-04-01
+PLOTNINE_ECONOMICS,population,miles de personas,M,1,1,574,1967-07-01,2015-04-01
+STATSMODELS_COPPER,exact:consumo mundial de cobre,miles de toneladas métricas,A,1,1,25,1951-01-01,1975-01-01
+STATSMODELS_COPPER,exact:indice de renta real por habitante,índice con referencia 1970 (escala original),A,1,1,25,1951-01-01,1975-01-01
+STATSMODELS_DENMARK,exact:logaritmo de la renta real,"logaritmo, escala original",Q,1,1,55,1974-01-01,1987-07-01
+STATSMODELS_DENMARK,exact:logaritmo de precios,"logaritmo, escala original",Q,1,1,55,1974-01-01,1987-07-01
+STATSMODELS_DENMARK,exact:logaritmo del dinero real,"logaritmo, escala original",Q,1,1,55,1974-01-01,1987-07-01
+STATSMODELS_DENMARK,exact:tipo de interes de bonos,"fracción (0,01 = 1 %)",Q,1,1,55,1974-01-01,1987-07-01
+STATSMODELS_DENMARK,exact:tipo de interes de depositos,"fracción (0,01 = 1 %)",Q,1,1,55,1974-01-01,1987-07-01
+STATSMODELS_GERMANY,exact:tipo de interes nominal a largo plazo,"fracción (0,01 = 1 %)",Q,1,1,107,1972-04-01,1998-10-01
+STATSMODELS_GERMANY,exact:variacion logaritmica del deflactor del pib,"diferencia logarítmica, sin convertir a porcentaje",Q,1,1,107,1972-04-01,1998-10-01
+STATSMODELS_MACRODATA,exact:consumo e inversion federal reales,"miles de millones USD encadenados de 2005, tasa anual desestacionalizada",Q,1,1,203,1959-01-01,2009-07-01
+STATSMODELS_MACRODATA,exact:consumo privado real,"miles de millones USD encadenados de 2005, tasa anual desestacionalizada",Q,1,1,203,1959-01-01,2009-07-01
+STATSMODELS_MACRODATA,exact:indice de precios al consumo,"índice 1982–1984=100, fin de trimestre, desestacionalizado",Q,1,1,203,1959-01-01,2009-07-01
+STATSMODELS_MACRODATA,exact:inflacion ipc logaritmica anualizada,"400 × log(IPC_t / IPC_t-1), porcentaje",Q,1,1,202,1959-04-01,2009-07-01
+STATSMODELS_MACRODATA,exact:inversion privada bruta real,"miles de millones USD encadenados de 2005, tasa anual desestacionalizada",Q,1,1,203,1959-01-01,2009-07-01
+STATSMODELS_MACRODATA,exact:renta privada disponible real,"miles de millones USD encadenados de 2005, tasa anual desestacionalizada",Q,1,1,203,1959-01-01,2009-07-01
+STATSMODELS_MACRODATA,exact:tipo de interes real (aproximacion),"puntos porcentuales, tipo letras menos inflación log anualizada",Q,1,1,202,1959-04-01,2009-07-01
+STATSMODELS_MACRODATA,exact:tipo de letras del tesoro a 3 meses,"porcentaje, promedio trimestral de tipos mensuales",Q,1,1,203,1959-01-01,2009-07-01
+STATSMODELS_MACRODATA,real_gdp,"miles de millones USD encadenados de 2005, tasa anual desestacionalizada",Q,1,1,203,1959-01-01,2009-07-01
+STATSMODELS_MACRODATA,unemployment,"porcentaje, desestacionalizado",Q,1,1,203,1959-01-01,2009-07-01
+TEXAS_HOUSING_PACKAGE,exact:inventario de vivienda,meses al ritmo de ventas del periodo,M,46,46,7135,2000-01-01,2015-07-01
+TEXAS_HOUSING_PACKAGE,exact:precio mediano de venta de viviendas,USD corrientes,M,46,46,7986,2000-01-01,2015-07-01
+TEXAS_HOUSING_PACKAGE,exact:ventas de viviendas,número de ventas,M,46,46,8034,2000-01-01,2015-07-01
+TEXAS_HOUSING_PACKAGE,exact:viviendas anunciadas en venta,número de anuncios,M,46,46,7178,2000-01-01,2015-07-01
+TEXAS_HOUSING_PACKAGE,exact:volumen monetario de ventas de viviendas,USD corrientes,M,46,46,8034,2000-01-01,2015-07-01
+UN_AMA_2024_TABLE4,growth,porcentaje anual,A,12,12,72,2019-01-01,2024-01-01
+UN_WPP2024,fertility,births per woman,A,555,555,41070,1950,2023
+UN_WPP2024,life,years,A,555,555,41070,1950,2023
+UN_WPP2024,population,persons,A,555,555,41070,1950,2023
+WDI,agriculture,% GDP,A,254,254,11448,1960,2025
+WDI,central_debt,% GDP central government,A,120,120,1817,1970,2025
+WDI,cpi,index 2010=100,A,192,192,9284,1960,2025
+WDI,current_account,% GDP,A,200,200,7773,1960,2025
+WDI,exchange,LCU per USD period average,A,215,215,12640,1960,2025
+WDI,exports,% GDP,A,239,239,11427,1960,2025
+WDI,exports_value,USD current,A,239,239,11489,1960,2025
+WDI,growth,% annual,A,262,262,14400,1961,2025
+WDI,imports,% GDP,A,240,240,11544,1960,2025
+WDI,imports_value,USD current,A,240,240,11560,1960,2025
+WDI,inflation,% annual,A,241,241,11545,1960,2025
+WDI,investment,% GDP,A,227,227,10877,1960,2025
+WDI,life,years,A,265,265,17191,1960,2024
+WDI,manufacturing,% GDP,A,251,251,10073,1960,2025
+WDI,nominal_gdp,USD current,A,262,262,14786,1960,2025
+WDI,nominal_gdppc,USD current/person,A,262,262,14816,1960,2025
+WDI,population,persons,A,265,265,17460,1960,2025
+WDI,ppp_gdppc,constant 2021 international $/person,A,247,247,8705,1990,2025
+WDI,productivity,constant 2021 international $ per employed,A,225,225,7801,1991,2025
+WDI,real_gdp,USD constant 2015,A,261,261,14561,1960,2025
+WDI,real_gdppc,USD constant 2015/person,A,261,261,14572,1960,2025
+WDI,real_interest,% real lending rate,A,148,148,4779,1961,2025
+WDI,trade,% GDP,A,239,239,11218,1960,2025
+WDI,unemployment,% labor force modeled ILO,A,235,235,8211,1991,2025
+WDI_FERTILITY_PACKAGE,fertility,nacimientos por mujer,A,210,210,10284,1960-01-01,2011-01-01
+WDI_TRADE_030,exports,% del PIB,A,13,13,455,1990-01-01,2024-01-01
+WDI_TRADE_030,imports,% del PIB,A,13,13,455,1990-01-01,2024-01-01
+WDI_TRADE_030,trade,% del PIB,A,13,13,455,1990-01-01,2024-01-01
+WVD_WDI_EXCERPT,growth,porcentaje anual,A,23,23,575,2000-01-01,2024-01-01
+WVD_WDI_EXCERPT,inflation,porcentaje anual,A,20,20,482,2000-01-01,2024-01-01

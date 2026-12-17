@@ -1,0 +1,14 @@
+{
+  "version": "C20-UAX",
+  "series": 9914,
+  "observaciones": 725592,
+  "territorios_y_agregados": 733,
+  "familias": 87,
+  "fuentes_documentales": 177,
+  "fragmentos": 7906,
+  "procedencia_fragmentos": {
+    "original bundled, exact legacy hash": 1260,
+    "legacy original not bundled": 5868,
+    "original bundled": 778
+  }
+}

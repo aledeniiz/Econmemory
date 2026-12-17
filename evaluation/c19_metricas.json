@@ -1,0 +1,15 @@
+{
+  "version_evaluada": "C19",
+  "n": 38,
+  "n_ineditas": 20,
+  "n_regresion": 18,
+  "utilidad_total_sobre_10": 8.81578947368421,
+  "utilidad_ineditas_sobre_10": 9.25,
+  "utilidad_regresion_sobre_10": 8.333333333333334,
+  "utilidad_c18_mismas_18_sobre_10": 7.222222222222222,
+  "citas": 134.0,
+  "citas_literales_verificadas": 134.0,
+  "originales_hash_verificado": 117.0,
+  "coste_estimado_usd": 0.2511428,
+  "latencia_media_s": 6.403881959868426
+}

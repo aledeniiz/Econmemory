@@ -235,3 +235,7 @@ __marimo__/
 *.tmp
 *.zip
 *.xlsx
+
+# Material docente de la entrega privada
+/reference/
+/docs/assignment/
