@@ -239,3 +239,6 @@ __marimo__/
 # Material docente de la entrega privada
 /reference/
 /docs/assignment/
+
+# Studio: binario descargado en el dispositivo anfitrión
+/.studio-bin/

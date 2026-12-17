@@ -61,6 +61,17 @@ flowchart TD
 
 Los datos se descargan previamente. Durante la consulta no se utiliza ninguna API externa de recuperación de información. [Diseño y decisiones técnicas →](docs/ARQUITECTURA.md)
 
+## EconMemory Studio · aplicación de defensa
+
+Nueva interfaz conversacional con modo claro y oscuro, historial, referencias desplegables, gráficos, operaciones y exportación Excel. Utiliza el motor C20-UAX **sin modificarlo**.
+
+- **Windows:** extraer el paquete privado `EconMemory_Studio_UAX.zip` y abrir `INICIAR_ECONMEMORY.cmd`. Elegir local u online e introducir las credenciales en el terminal.
+- **Modo online:** túnel HTTPS temporal de Cloudflare hacia el servidor Python del autor, sin publicar la base de conocimiento ni las claves. El ordenador anfitrión debe permanecer encendido. Sin cuota de alojamiento adicional; no es un servicio permanente.
+- **Modo local:** abrir `http://127.0.0.1:8765` después de arrancar el servidor.
+- **Detener:** Ctrl+C en el terminal.
+
+[Guía de administración y despliegue →](docs/DESPLIEGUE_STUDIO.md). La prueba HTTP local de Studio pasó sin llamadas de pago. La verificación pública desde navegador está pendiente en el anfitrión de la defensa.
+
 ## Inicio rápido
 
 ### Opción A · Google Colab
@@ -93,7 +104,7 @@ La restauración comprueba las huellas SHA-256 del snapshot, sin volver a descar
 | Datos | Tablas, gráficos y desglose de operaciones. |
 | Defensa | Exportación a Excel de las cinco últimas respuestas de la conversación. |
 
-El servidor operativo escucha únicamente en el propio ordenador. GitHub Pages puede servir archivos estáticos pero no ejecutar Python y SQLite. No hay un backend público desplegado.
+El servidor operativo escucha únicamente en el propio ordenador. GitHub Pages puede servir archivos estáticos pero no ejecutar Python y SQLite. Studio permite abrir un acceso temporal protegido desde el ordenador anfitrión; no existe un backend permanente publicado.
 
 ## Estructura del repositorio
 
@@ -126,7 +137,11 @@ Econmemory/
 │   ├── economics.sqlite            Series y observaciones (entrega privada)
 │   └── chunks.jsonl                Fragmentos indexados (entrega privada)
 │
-├── web/                            Interfaz conversacional
+├── studio/                         Interfaz premium y autenticación
+├── studio_server.py                 Servidor autenticado e integración C20
+├── iniciar_studio.py                Lanzador local y túnel temporal
+├── INICIAR_ECONMEMORY.cmd           Inicio asistido para Windows
+├── web/                            Interfaz conversacional anterior
 │   ├── index.html                   Estructura del chat
 │   ├── style.css                    Estilo y responsive
 │   └── app.js                       Historial, citas, gráficos y exportación
