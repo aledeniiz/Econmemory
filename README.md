@@ -31,8 +31,6 @@ Las consultas simples y series compatibles pasan directamente a Python y SQLite.
 
 **[Abrir PDF de arquitectura (A4 horizontal, una página)](docs/EconMemory_Arquitectura.pdf)** · [Descripción técnica](docs/ARQUITECTURA.md) · [Ver flujo animado](docs/assets/arquitectura.gif)
 
-> Referencia de inspiración visual: [Marta Navarro — caso-rag-IA](https://github.com/martanavarroguil5/caso-rag-IA/blob/main/docs/img/arquitectura_rag.gif), por la separación entre ingesta y consulta. Diagramación, rutas y datos representados adaptados a la arquitectura real de EconMemory.
-
 El RAG tiene dos rutas complementarias:
 
 - **Documental:** recuperación BM25 local, reformulación bilingüe, ranking y filtro por episodio. Un único LLM redacta afirmaciones citadas y audita su soporte.
