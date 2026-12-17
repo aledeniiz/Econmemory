@@ -67,7 +67,7 @@ Nueva interfaz conversacional con modo claro y oscuro, historial, referencias de
 
 - **Windows:** extraer el paquete privado `EconMemory_Studio_UAX.zip` y abrir `INICIAR_ECONMEMORY.cmd`. Elegir local u online e introducir las credenciales en el terminal.
 - **Modo online:** túnel HTTPS temporal de Cloudflare hacia el servidor Python del autor, sin publicar la base de conocimiento ni las claves. El ordenador anfitrión debe permanecer encendido. Sin cuota de alojamiento adicional; no es un servicio permanente.
-- **Modo local:** abrir `http://127.0.0.1:8765` después de arrancar el servidor.
+- **Modo local:** abrir `http://127.0.0.1:8766` después de arrancar el servidor.
 - **Detener:** Ctrl+C en el terminal.
 
 [Guía de administración y despliegue →](docs/DESPLIEGUE_STUDIO.md). La prueba HTTP local de Studio pasó sin llamadas de pago. La verificación pública desde navegador está pendiente en el anfitrión de la defensa.
