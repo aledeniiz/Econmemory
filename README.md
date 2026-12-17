@@ -34,6 +34,10 @@ El snapshot incluye 87 familias de indicadores y 733 identificadores geográfico
 
 Único LLM: **`gpt-6-luna`**. El control de citas literal y la auditoría con el mismo modelo no garantizan la exactitud semántica absoluta.
 
+## Variante experimental C21
+
+C21 conserva C20-UAX y el snapshot congelado. Añade cobertura parcial explícita, síntesis comparativa determinista, recuperación documental reforzada y planificación menos restrictiva. Se ejecuta con [INICIAR_C21.cmd](INICIAR_C21.cmd) tras restaurar el snapshot, en el puerto local 8766 y con historial independiente. [Detalles y límites de la variante](experimental/c21/README.md).
+
 ## Ejecución local
 
 El chatbot incluye historial, modo claro/oscuro, tablas, gráficos, referencias desplegables y exportación de las cinco respuestas a Excel. Se utiliza durante la defensa en el ordenador del autor, en `http://127.0.0.1:8765`.
