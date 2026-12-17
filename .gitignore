@@ -242,3 +242,9 @@ __marimo__/
 
 # Studio: binario descargado en el dispositivo anfitrión
 /.studio-bin/
+
+# Entrega local definitiva
+.env.*
+!.env.example
+local_history/
+*.pyz
