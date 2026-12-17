@@ -4,6 +4,10 @@ from http.server import HTTPServer
 from local_server import LocalHandler
 from econmemory.session import Session
 from econmemory.quant import Insufficient
+from localizacion_es import prompt_es, public_es, excel_es
+from urllib.parse import urlparse, parse_qs
+import tempfile, types
+from export import export_five
 ROOT=Path.cwd()
 def norm(t):
  return ' '.join(re.sub('[^a-z0-9 ]',' ',unicodedata.normalize('NFKD',t.lower()).encode('ascii','ignore').decode()).split())
@@ -99,6 +103,8 @@ def enrich(r):
  if r['status'] in ('partial','insufficient','pending_semantic_plan') and MISSING not in r['answer']:r['answer']+='\n\n'+MISSING
  return r
 class LocalSession(Session):
+ def call(self,kind,prompt,out):
+  return super().call(kind,prompt_es(kind,prompt),out)
  def ask(self,question):
   start=time.perf_counter()
   result=direct(self.engine,question) or ranged(self.engine,question)
@@ -112,6 +118,14 @@ class LocalSession(Session):
   self.save();return result
 class Handler(LocalHandler):
  def do_GET(self):
+  p=urlparse(self.path)
+  if p.path=='/api/export' and self.allowed():
+   conv=parse_qs(p.query).get('conversation',['principal'])[0]
+   answers=[excel_es(x) for x in self.server.session.state['answers'] if x.get('conversation','principal')==conv]
+   with tempfile.TemporaryDirectory() as d:
+    name=Path(d)/'EconMemory_5_respuestas.xlsx'
+    export_five(types.SimpleNamespace(state={'answers':answers}),name)
+    return self.send(name.read_bytes(),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',extra={'Content-Disposition':'attachment; filename=EconMemory_5_respuestas.xlsx'})
   if self.path=='/app.js' and self.allowed():
    js=(ROOT/'local_web/app.js').read_text(encoding='utf8')
    js=js.replace('Sin API: el motor recupera candidatos, pero no genera respuestas. Inicia el servidor con presupuesto y clave.','Sin API. Consultas directas y series locales disponibles.')
@@ -120,6 +134,9 @@ class Handler(LocalHandler):
  def js(self,obj,code=200):
   if code==500 and not self.server.session.key:obj={'error':'Consulta fuera de la ruta local. Reinicia con clave API para usar el modelo.'}
   if code==500 and self.server.session.state['calls'] and self.server.session.state['calls'][-1]['status']!='completed':obj={'error':'API bloqueada. Revisa el último fallo y reinicia el lanzador.'}
+  if code==200 and isinstance(obj,dict):
+   if 'result' in obj:obj=dict(obj,result=public_es(obj['result']))
+   if 'history' in obj:obj=dict(obj,history=[public_es(r) for r in obj['history']])
   return super().js(obj,code)
 if __name__=='__main__':
  with HTTPServer(('127.0.0.1',8765),Handler) as server:

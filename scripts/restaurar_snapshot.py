@@ -14,6 +14,7 @@ INGESTA = {"acquire.py", "add_target_sources.py", "build.py", "ingest.py", "inve
 RUNTIME = {"app.py", "export.py", "web_server.py"}
 EXTRAS = {
     "uax.py": "scripts/runtime/uax.py",
+    "localizacion_es.py": "scripts/runtime/localizacion_es.py",
     "local_server.py": "scripts/runtime/local_server.py",
     "local_launcher.py": "scripts/runtime/local_launcher.py",
     "test_uax_live.py": "tests/test_uax_live.py",
