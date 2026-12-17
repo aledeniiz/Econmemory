@@ -1,8 +1,0 @@
-.env
-.env.*
-*.pem
-*api_key*
-*session*.json
-EconMemory_5_respuestas.csv
-__pycache__/
-.ipynb_checkpoints/

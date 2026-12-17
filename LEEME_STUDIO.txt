@@ -1,7 +1,0 @@
-ECONMEMORY STUDIO — C20-UAX
-1. Extrae todo el ZIP en una carpeta de tu PC.
-2. En Windows, abre INICIAR_ECONMEMORY.cmd (Python 3.11/3.12 necesario).
-3. Elige acceso local u online. Introduce usuario, contraseña, presupuesto y clave API solo en el terminal.
-4. Si el túnel se establece, abre la URL HTTPS mostrada; si no, usa http://127.0.0.1:8766.
-5. Pulsa Ctrl+C en el terminal para detener el servidor y el túnel.
-Consulta docs/DESPLIEGUE_STUDIO.md. El motor y los datos originales permanecen congelados.
